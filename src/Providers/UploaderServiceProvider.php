@@ -5,7 +5,7 @@ namespace Seblhaire\Uploader\Providers;
 use Illuminate\Support\ServiceProvider;
 
 use  Seblhaire\Uploader\Services\UploaderService;
-use  Seblhaire\Uploader\Contracts\UploaderServiceContract
+use  Seblhaire\Uploader\Contracts\UploaderServiceContract;
 
 class UploaderServiceProvider extends ServiceProvider {
 
