@@ -1,87 +1,7 @@
+import $ from 'jquery';
 /*Processor to display upload results*/
-UploadedFileContainer = {
-    processor: null,
-    idx: null,
-    init: function (processor) {
-        this.processor = processor;
-        this.idx = this.processor.uploader.fileidx;
-    },
-    build: function (file, info) {
-        link = jQuery('<a></a>')
-                .attr('href', this.buildurl(file, info))
-                .attr('target', '_blank')
-                .html(file.filename);
-        return this.builddiv(this.idx)
-                .html('#' + file.file_id + '&nbsp;')
-                .append(link);
-    },
-    builddiv: function (idx) {
-        return jQuery('<div></div>')
-                .attr('id', this.processor.uploader.filedivid + '_file_' + idx)
-                .addClass(this.processor.uploader.options.filecontainerclass);
-    },
-    buildurl: function (file, info) {
-        if (file.url != undefined) {
-            return file.url;
-        } else {
-            if (info != undefined && info.baseurl != undefined && info.baseurl != null) {
-                return info.baseurl + file.filename;
-            } else if (this.processor.baseurl != undefined && this.processor.baseurl != null) {
-                return this.processor.baseurl + file.filename;
-            } else if (this.processor.uploader.options.resultbaseurl != undefined && this.processor.uploader.options.resultbaseurl != null) {
-                return this.processor.uploader.options.resultbaseurl + file.filename;
-            }
-        }
-    }
-}
-
-UploadresultProcessor = {
-    uploader: null, //uploader object
-    filelist: null,
-    init: function (uploader) {
-        this.uploader = uploader;
-        this.filelist = [];
-    },
-    countFiles: function () {
-        return this.filelist.length;
-    },
-    removefile: function (pos) {
-        this.filelist.splice(pos, 1);
-    },
-    process: function (res) { //  process result of file uploader
-        if (res.ok) {
-            let self = this;
-            jQuery.each(res.files, function (i, file) { //processes each uploaded file
-                filecontainer = Object.create(self.uploader.options.filecontainer);
-                filecontainer.init(self);
-                if (res.info != undefined) {
-                    info = res.info;
-                } else {
-                    info = null;
-                }
-                self.filelist[self.uploader.fileidx] = file;
-                jQuery('#' + self.uploader.filedivid).append(filecontainer.build(file, info));
-                self.uploader.fileidx++;
-            });
-            if (!self.uploader.options.multiple) {
-                self.uploader.hideuploader();
-            }
-        } else {
-            this.uploader.notify(
-                    this.uploader.options.alerterrorclass,
-                    res.message
-                    );
-        }
-    },
-    buildresdiv: function (id, myclass) {
-        return jQuery('<div></div>')
-                .attr('id', id)
-                .addClass(myclass);
-    }
-}
-
 /*builds uploader itself*/
-var Uploader = {
+const Uploader = {
     url: null, // url of function
     delurl: null,
     resultbaseurl: null,
@@ -119,10 +39,10 @@ var Uploader = {
     fileidx: 0,
     init: function (element, url, options, additionalParams) { // init values
         this.url = url;
-        this.div = jQuery(element);
+        this.div = $(element);
         this.divid = this.div.attr('id');
-        this.uploaddiv = jQuery('#' + this.divid + '-zone');
-        this.uploadlabel = jQuery('#' + this.divid + '-label');
+        this.uploaddiv = $('#' + this.divid + '-zone');
+        this.uploadlabel = $('#' + this.divid + '-label');
         this.filedivid = this.divid + '_filesdiv';
         this.upform = this.divid + '_uploadform';
         this.alertdivid = this.divid + '_alert';
@@ -145,11 +65,11 @@ var Uploader = {
     reset: function () {
         this.initdivs()
         this.resultprocessor.filelist = [];
-        jQuery('#' + this.filedivid).html('');
+        $('#' + this.filedivid).html('');
     },
     build: function () { // builss uploader
         let self = this;
-        this.progressbar = jQuery('<div></div>')
+        this.progressbar = $('<div></div>')
                 .addClass(this.options.progressbar)
                 .attr('id', this.progressid)
                 .attr('role', 'progressbar')
@@ -157,7 +77,7 @@ var Uploader = {
                 .attr('aria-valuemin', "0")
                 .attr('aria-valuemax', "100")
                 .css('width', '0%');
-        this.progressdivmain = jQuery('<div></div>')
+        this.progressdivmain = $('<div></div>')
                 .css('display', 'none')
                 .addClass(this.options.progbarmainclass)
                 .append(this.progressbar);
@@ -165,14 +85,14 @@ var Uploader = {
         if (this.div.parents('form').length > 0) {
             zone = this.uploaddiv;
         } else {
-            zone = jQuery('<form/>')
+            zone = $('<form/>')
                     .attr('action', this.url)
                     .attr('method', 'post')
                     .attr('enctype', 'multipart/form-data')
                     .attr('id', this.upform);
             this.uploaddiv.append(zone);
         }
-        this.input = jQuery('<input/>')
+        this.input = $('<input/>')
                 .attr('type', 'file')
                 .addClass('uploader')
                 .attr('name', this.upform + '_file')
@@ -183,7 +103,7 @@ var Uploader = {
         if (this.options.multiple) {
             this.input.attr('multiple', 'multiple');
         }
-        this.button = jQuery('<button></button>')
+        this.button = $('<button></button>')
                 .addClass(this.options.buttonclass)
                 .attr('id', this.upform + '_uploadbtn')
                 .attr('type', 'submit')
@@ -195,14 +115,14 @@ var Uploader = {
                 );
         zone.append(this.input)
                 .append(this.button);
-        this.alertdiv = jQuery('<div/>')
+        this.alertdiv = $('<div/>')
                 .attr('id', this.alertdivid)
                 .attr('style', 'display:none')
                 .attr('role', 'alert');
         if (this.options.draggable == true) {
             this.uploaddiv.append(this.progressdivmain)
                     .append(
-                            jQuery('<div/>')
+                            $('<div/>')
                             .addClass(this.options.droptextclass)
                             .append(this.options.droptext)
                             )
@@ -212,15 +132,15 @@ var Uploader = {
                     .append(this.alertdiv);
         }
         if (this.options.invalidfeedback.length > 0) {
-            this.uploaddiv.append(jQuery('<div/>').addClass('invalid-feedback').html(this.options.invalidfeedback));
+            this.uploaddiv.append($('<div/>').addClass('invalid-feedback').html(this.options.invalidfeedback));
         }
         if (this.options.validfeedback.length > 0) {
-            this.uploaddiv.append(jQuery('<div/>').addClass('valid-feedback').html(this.options.validfeedback));
+            this.uploaddiv.append($('<div/>').addClass('valid-feedback').html(this.options.validfeedback));
         }
         this.filesdiv = this.resultprocessor.buildresdiv(this.filedivid, this.options.resultdivclass)
         this.filesdiv.insertAfter(this.uploaddiv);
         if (this.options.draggable == true) {
-            jQuery("html").on("dragover, drop", function (e) { //prevent events
+            $("html").on("dragover, drop", function (e) { //prevent events
                 e.preventDefault();
                 e.stopPropagation();
             });
@@ -238,7 +158,7 @@ var Uploader = {
                     .on('drop', function (e) {
                         self.progressdivmain.show();
                         var formData = new FormData();
-                        jQuery.each(e.originalEvent.dataTransfer.files, function (i, file) {
+                        $.each(e.originalEvent.dataTransfer.files, function (i, file) {
                             formData.append('file[]', file);
                         });
                         formData.append('path', self.path);
@@ -278,7 +198,7 @@ var Uploader = {
         this.uploaddiv.hide();
     },
     uploadervisible: function () {
-        return this.hideuploader.is(":visible");
+        return this.uploaddiv.is(":visible");
     },
     allvisible: function () {
         return this.uploaddiv.is(":visible") && this.uploadlabel.is(":visible");
@@ -346,13 +266,14 @@ var Uploader = {
     },
     setAdditionalData: function (formData) { //sets data that can be sent to scripts
         if (this.additionalParams != null) {
+            var myParams = null;
             if (this.options.additionalparamsfn != null) {
                 let paramsFn = this.options.additionalparamsfn();
-                myParams = jQuery.extend({}, this.additionalParams, paramsFn);
+                myParams = $.extend({}, this.additionalParams, paramsFn);
             } else {
                 myParams = this.additionalParams;
             }
-            for (key in myParams) {
+            for (var key in myParams) {
                 formData.append(key, myParams[key]);
             }
         }
@@ -364,7 +285,7 @@ var Uploader = {
         e.preventDefault(); // T
         self.progressdivmain.show();
         var formData = new FormData();
-        jQuery.each(self.input[0].files, function (i, file) {
+        $.each(self.input[0].files, function (i, file) {
             formData.append('file[]', file);
         });
         formData.append('path', self.path);
@@ -378,7 +299,7 @@ var Uploader = {
     },
     uploadaction: function (formdata) { //send file to upload route
         var self = this;
-        jQuery.ajax({
+        $.ajax({
             url: self.url,
             type: 'POST',
             data: formdata,
@@ -387,11 +308,11 @@ var Uploader = {
                 'X-CSRF-Token': self.options.csrf
             },
             xhr: function () { // xhr qui traite la barre de progression
-                myXhr = jQuery.ajaxSettings.xhr();
+                var myXhr = $.ajaxSettings.xhr();
                 if (myXhr.upload) { // vérifie si l'upload existe
                     myXhr.upload.addEventListener('progress', function (e) {
                         if (e.lengthComputable) {
-                            pc = (e.loaded / e.total) * 100;
+                            var pc = (e.loaded / e.total) * 100;
                             self.updateProgress(pc);
                         }
                     }, false);
@@ -399,7 +320,7 @@ var Uploader = {
                 return myXhr;
             },
             beforeSend: self.beforeUploadSubmit,
-            //Options signifiant à jQuery de ne pas s'occuper du type de données
+            //Options signifiant à $ de ne pas s'occuper du type de données
             cache: false,
             contentType: false,
             processData: false
@@ -411,6 +332,7 @@ var Uploader = {
                     }
                 })
                 .fail(function (jqXHR) { //error processing
+                    var error = null;
                     if (jqXHR.responseJSON != undefined && jqXHR.responseJSON.message != '') {
                         error = jqXHR.responseJSON.message;
                     } else {
@@ -440,15 +362,15 @@ if (typeof Object.create !== 'function') {
     };
 }
 // table builder function
-(function (jQuery) {
+(function ($) {
     /* Create plugin
      @param string url url for uploader
      @param array cols table columns
      @params object options
      */
-    jQuery.fn.uploader = function (url, options, additionalParams) {
+    $.fn.uploader = function (url, options, additionalParams) {
         return this.each(function () {
-            var element = jQuery(this);
+            var element = $(this);
             if (element.prop('tagName') != 'DIV')
                 throw 'not a DIV';
             // Return early if this element already has a plugin instance
@@ -460,4 +382,4 @@ if (typeof Object.create !== 'function') {
             element.data('uploader', uploader);
         });
     };
-})(jQuery);
+})($);
