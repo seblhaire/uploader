@@ -7,7 +7,7 @@ use Illuminate\Support\ServiceProvider;
 use  Seblhaire\Uploader\Services\UploaderService;
 use  Seblhaire\Uploader\Contracts\UploaderServiceContract;
 
-class UploaderServiceProvider extends ServiceProvider {
+final class UploaderServiceProvider extends ServiceProvider {
 
     protected $defer = true;
 

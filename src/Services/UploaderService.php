@@ -7,7 +7,7 @@ use Carbon\Carbon;
 use Seblhaire\Uploader\Contracts\UploaderServiceContract;
 use Seblhaire\Uploader\Classes\Uploader;
 
-class UploaderService implements UploaderServiceContract {
+final class UploaderService implements UploaderServiceContract {
 
     private $uploaderElement = null;
     private $label = null;

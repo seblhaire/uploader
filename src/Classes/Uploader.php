@@ -7,7 +7,7 @@ use Carbon\Carbon;
 /**
  * Uploader class to manage uploader
  */
-class Uploader {
+final class Uploader {
 
     private $uploaderElement = null;
     private $label = null;
