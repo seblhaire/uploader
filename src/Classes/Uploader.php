@@ -9,9 +9,9 @@ use Carbon\Carbon;
  */
 final class Uploader {
 
-    private string $uploaderElement = null;
-    private string $label = null;
-    private string $url = null;
+    private ?string $uploaderElement = null;
+    private ?string $label = null;
+    private ?string $url = null;
     private array $aOptions = array();
     private array $additionalParams = array();
 
