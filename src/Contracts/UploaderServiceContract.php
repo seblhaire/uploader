@@ -12,5 +12,5 @@ interface UploaderServiceContract {
         string $url, 
         array $options = array(), 
         array $additionalParams = array()
-    ): Uploader
+    ): Uploader;
 }
