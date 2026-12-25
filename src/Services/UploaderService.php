@@ -14,7 +14,14 @@ final class UploaderService implements UploaderServiceContract {
     private $url = null;
     private $aOptions = array();
 
-    public function init($uploaderElement, $label, $url, $options = array(), $additionalParams = array()) {
+    public function init(
+        string $uploaderElement, 
+        string $label, 
+        string $url, 
+        array $options = array(), 
+        array $additionalParams = array()
+    ): Uploader 
+    {
         return new Uploader($uploaderElement, $label, $url, $options, $additionalParams);
     }
 }

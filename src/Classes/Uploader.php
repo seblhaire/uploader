@@ -9,13 +9,19 @@ use Carbon\Carbon;
  */
 final class Uploader {
 
-    private $uploaderElement = null;
-    private $label = null;
-    private $url = null;
-    private $aOptions = array();
-    private $additionalParams = array();
+    private string $uploaderElement = null;
+    private string $label = null;
+    private string $url = null;
+    private array $aOptions = array();
+    private array $additionalParams = array();
 
-    public function __construct($uploaderElement, $label, $url, $options = array(), $additionalParams = array()) {
+    public function __construct(
+            string $uploaderElement, 
+            string $label, 
+            string $url, 
+            array $options = array(), 
+            array $additionalParams = array()
+    ) {
         $this->uploaderElement = $uploaderElement;
         $this->label = $label;
         $this->url = $url;
@@ -26,15 +32,15 @@ final class Uploader {
         $this->additionalParams = $additionalParams;
     }
 
-    public function getUploader() {
+    public function getUploader(): string {
         return "$('#" . $this->uploaderElement . "').data('uploader')";
     }
 
-    public function reset() {
+    public function reset(): string {
         return $this->getUploader() . ".reset();";
     }
 
-    public function setPath($path, $is_string = true) {
+    public function setPath(string $path, bool $is_string = true): string {
         if ($is_string) {
             return $this->getUploader() . ".setpath('" . $path . "');";
         } else {
@@ -42,58 +48,58 @@ final class Uploader {
         }
     }
 
-    public function setstoragename($storagename) {
+    public function setstoragename(string $storagename): string {
         return $this->getUploader() . ".setstoragename('" . $storagename . "');";
     }
 
-    public function setmaxsize($size) {
+    public function setmaxsize(int $size): string {
         return $this->getUploader() . ".setmaxsize(" . $size . ");";
     }
 
-    public function setmimes($mimes) {
+    public function setmimes(string $mimes): string {
         return $this->getUploader() . ".setmimes('" . $mimes . "');";
     }
 
-    public function setrename($val) {
+    public function setrename(string $val): string {
         if (is_string($val)) {
             $val = $val == 'true' ? true : false;
         }
         return $this->getUploader() . ".setrename(" . (int) $val . ");";
     }
 
-    public function setfilepattern($pattern) {
+    public function setfilepattern(string $pattern): string {
         return $this->getUploader() . ".setfilepattern('" . $pattern . "');";
     }
 
-    public function showall() {
+    public function showall(): string {
         return $this->getUploader() . ".showall();";
     }
 
-    public function showuploader() {
+    public function showuploader(): string {
         return $this->getUploader() . ".showuploader();";
     }
 
-    public function hideall() {
+    public function hideall(): string {
         return $this->getUploader() . ".hideall();";
     }
 
-    public function hideuploader() {
+    public function hideuploader(): string {
         return $this->getUploader() . ".hideuploader();";
     }
 
-    public function toggleall() {
+    public function toggleall(): string {
         return $this->getUploader() . ".toggleall();";
     }
 
-    public function toggleuploader() {
+    public function toggleuploader(): string {
         return $this->getUploader() . ".toggleuploader();";
     }
 
-    public function getresultprocessor() {
+    public function getresultprocessor(): string {
         return $this->getUploader() . ".getresultprocessor();";
     }
 
-    public function printDiv() {
+    public function printDiv(): string {
         $sStr = '<div id="' . $this->uploaderElement . '" class="' . $this->aOptions['maindiv'] . '">' . PHP_EOL;
         $sStr .= '<label id="' . $this->uploaderElement . '-label" class="' . $this->aOptions['labelclass'] . '">' . $this->label . '</label>' . PHP_EOL;
         $sStr .= '<div id="' . $this->uploaderElement . '-zone" class="' . $this->aOptions['uploadzoneclass'] . '"';
@@ -163,7 +169,7 @@ final class Uploader {
      *            normal string or translation key surrounded by #
      * @return string text to display
      */
-    private function translateOrPrint($key) {
+    private function translateOrPrint(string $key): string {
         if (preg_match('/^\#(.+)\#$/', $key, $matches)) {
             return addslashes(__($matches[1]));
         }
