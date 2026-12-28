@@ -3,6 +3,8 @@
 namespace Seblhaire\Uploader\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Seblhaire\Uploader\Rules\FiletypeRule;
+use Seblhaire\Uploader\Rules\FilesizeRule;
 
 class FileuploadRequest extends FormRequest {
 
